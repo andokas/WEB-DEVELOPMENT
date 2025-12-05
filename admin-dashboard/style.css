@@ -1,0 +1,497 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    color: #333;
+    background-color: #e2e8f0;
+}
+
+/* Main Container Grid */
+.container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+        "sidebar header"
+        "sidebar main";
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR SECTION
+   ========================= */
+.sidebar {
+    grid-area: sidebar;
+    background-color: #1992d4;
+    color: white;
+    padding: 20px;
+}
+
+/* Sidebar Grid Layout */
+.sidebar-grid {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 40px;
+    height: 100%;
+}
+
+/* Branding Section - Nested Grid */
+.branding {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+}
+
+.logo-text {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Navigation Sections - Nested Grids */
+.main-nav,
+.settings-nav {
+    display: grid;
+    gap: 12px;
+}
+
+.nav-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 12px;
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-item svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* =========================
+   HEADER SECTION
+   ========================= */
+.header {
+    grid-area: header;
+    background-color: white;
+    padding: 20px 48px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 10;
+}
+
+/* Header Grid Layout */
+.header-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 24px 40px;
+    grid-template-areas: 
+        "search user-controls"
+        "welcome actions";
+}
+
+/* Search Container - Nested Grid */
+.search-container {
+    grid-area: search;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.search-icon {
+    width: 24px;
+    height: 24px;
+    color: #333;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 16px;
+    border: none;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-input:focus {
+    background-color: #cbd5e1;
+}
+
+/* User Controls - Nested Grid */
+.user-controls {
+    grid-area: user-controls;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-content: end;
+    gap: 24px;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.icon-btn svg {
+    width: 100%;
+    height: 100%;
+    color: #333;
+}
+
+.icon-btn:hover {
+    opacity: 0.7;
+}
+
+/* User Info - Nested Grid */
+.user-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-avatar-small {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.user-name-small {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* User Welcome - Nested Grid */
+.user-welcome {
+    grid-area: welcome;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-avatar-large {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+}
+
+.welcome-text {
+    display: grid;
+    gap: 4px;
+}
+
+.greeting {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-name-large {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Action Buttons - Nested Grid */
+.action-buttons {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #1992d4;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1577b3;
+    transform: translateY(-1px);
+}
+
+/* =========================
+   MAIN CONTENT SECTION
+   ========================= */
+.main-content {
+    grid-area: main;
+    padding: 32px 24px;
+    overflow-y: auto;
+}
+
+/* Main Content Grid Layout */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    grid-template-rows: auto auto;
+    gap: 32px;
+    grid-template-areas: 
+        "projects announcements"
+        "projects trending";
+}
+
+/* Section Titles */
+.section-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1e293b;
+}
+
+/* =========================
+   PROJECTS SECTION
+   ========================= */
+.projects-section {
+    grid-area: projects;
+}
+
+/* Projects Grid - Nested Grid for Cards */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 24px;
+}
+
+/* Project Card - Nested Grid */
+.project-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 28px;
+    border-left: 8px solid #f0b429;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-content {
+    display: grid;
+    gap: 8px;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.card-description {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* Card Actions - Nested Grid */
+.card-actions {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 20px;
+    justify-content: end;
+}
+
+.card-icon-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s;
+}
+
+.card-icon-btn:hover {
+    transform: scale(1.15);
+}
+
+.card-icon-btn svg {
+    width: 100%;
+    height: 100%;
+    color: #64748b;
+}
+
+.card-icon-btn:hover svg {
+    color: #1992d4;
+}
+
+/* =========================
+   ANNOUNCEMENTS SECTION
+   ========================= */
+.announcements-section {
+    grid-area: announcements;
+}
+
+/* Announcements Container - Nested Grid */
+.announcements-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: grid;
+    gap: 16px;
+}
+
+.announcement-item {
+    display: grid;
+    gap: 4px;
+}
+
+.announcement-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.announcement-text {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.announcement-divider {
+    height: 1px;
+    background-color: #e2e8f0;
+}
+
+/* =========================
+   TRENDING SECTION
+   ========================= */
+.trending-section {
+    grid-area: trending;
+}
+
+/* Trending Container - Nested Grid */
+.trending-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: grid;
+    gap: 20px;
+}
+
+/* Trending Item - Nested Grid */
+.trending-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: 16px;
+}
+
+.trending-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.trending-info {
+    display: grid;
+    gap: 2px;
+}
+
+.trending-username {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.trending-project {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+@media (max-width: 1200px) {
+    .content-grid {
+        grid-template-columns: 1fr 240px;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        grid-template-columns: 240px 1fr;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "projects"
+            "announcements"
+            "trending";
+    }
+    
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "header"
+            "main"
+            "sidebar";
+    }
+    
+    .header-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "search"
+            "user-controls"
+            "welcome"
+            "actions";
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+}

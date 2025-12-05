@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Weather App</h1>
+        </header>
+        
+        <main>
+            <form id="weatherForm" class="weather-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="locationInput" 
+                        placeholder="Enter city name..." 
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit">Search</button>
+                </div>
+            </form>
+
+            <div id="loadingSpinner" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading weather data...</p>
+            </div>
+
+            <div id="weatherDisplay" class="weather-display hidden">
+                <div class="weather-header">
+                    <h2 id="cityName"></h2>
+                    <p id="currentDate"></p>
+                    <button id="unitToggle" class="unit-toggle">Switch to °F</button>
+                </div>
+                
+                <div class="weather-main">
+                    <div class="temperature-container">
+                        <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon">
+                        <div class="temperature">
+                            <span id="temp" class="temp-value"></span>
+                            <span id="tempUnit" class="temp-unit">°C</span>
+                        </div>
+                    </div>
+                    <p id="weatherDescription" class="description"></p>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Real Feel</span>
+                        <span id="feelsLike" class="detail-value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span id="humidity" class="detail-value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind Speed</span>
+                        <span id="windSpeed" class="detail-value"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Pressure</span>
+                        <span id="pressure" class="detail-value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="errorDisplay" class="error-display hidden">
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
